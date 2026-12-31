@@ -1,0 +1,307 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    color: #243247;
+}
+
+header {
+    background: #174c83;
+    color: white;
+    padding: 22px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+nav {
+    background: #10365e;
+    padding: 14px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+}
+
+.hero {
+    text-align: center;
+    padding: 55px 20px;
+}
+
+.hero h2 {
+    font-size: 32px;
+    margin-bottom: 15px;
+    color: #174c83;
+}
+
+.hero p {
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+.card h3 {
+    color: #174c83;
+    margin-bottom: 12px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    margin-top: 35px;
+    background: #10365e;
+    color: white;
+}
+
+@media (max-width: 600px) {
+    nav a {
+        display: inline-block;
+        margin: 7px;
+    }
+
+    .hero h2 {
+        font-size: 25px;
+    }
+}
+.card {
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card button {
+    margin-top: 15px;
+    padding: 10px 18px;
+    background: #174c83;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.card button:hover {
+    background: #10365e;
+}
+
+.map-section {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 20px;
+    text-align: center;
+}
+
+.map-section h2 {
+    color: #174c83;
+    margin-bottom: 12px;
+}
+
+.map-controls {
+    margin: 20px 0;
+}
+
+.map-controls select {
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+
+#map {
+    height: 450px;
+    width: 100%;
+    border-radius: 12px;
+    border: 2px solid #174c83;
+    z-index: 1;
+}
+.location-list {
+    margin-top: 25px;
+    padding: 20px;
+    background: white;
+    border-radius: 10px;
+    text-align: left;
+}
+
+.location-list h3 {
+    color: #174c83;
+    margin-bottom: 15px;
+}
+
+.location-list li {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+.accessibility-options {
+    background: white;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 10px;
+    text-align: left;
+}
+
+.accessibility-options h3 {
+    color: #174c83;
+    margin-bottom: 15px;
+}
+
+.accessibility-options label {
+    display: block;
+    margin: 12px 0;
+    cursor: pointer;
+}
+
+.accessibility-options input {
+    margin-right: 10px;
+}
+.map-legend {
+    background: white;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 10px;
+    text-align: left;
+}
+
+.map-legend h3 {
+    color: #174c83;
+    margin-bottom: 12px;
+}
+
+.map-legend p {
+    margin: 8px 0;
+}
+
+.legend-dot {
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+.green {
+    background: green;
+}
+
+.red {
+    background: red;
+}
+
+.orange {
+    background: orange;
+}
+
+.blue {
+    background: blue;
+}
+.route-section {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.route-section h2 {
+    color: #174c83;
+    margin-bottom: 12px;
+}
+
+.route-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 450px;
+    margin: 25px auto;
+}
+
+.route-controls select,
+.route-controls button {
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+.route-controls button {
+    background: #174c83;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+#routeResult {
+    margin-top: 20px;
+    font-weight: bold;
+}
+.pathway-section {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.pathway-section h2 {
+    color: #174c83;
+    margin-bottom: 15px;
+}
+
+.pathway-section select,
+.pathway-section button {
+    display: block;
+    width: 100%;
+    max-width: 450px;
+    padding: 12px;
+    margin: 12px auto;
+    border-radius: 6px;
+}
+
+.pathway-section button {
+    background: #174c83;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+.locate-btn {
+    display: block;
+    margin: 15px auto;
+    padding: 12px 24px;
+    background: #174c83;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}

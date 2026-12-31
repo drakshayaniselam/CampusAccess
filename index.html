@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusAccess | Accessible Campus for Everyone</title>
+    
+    <link rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>CampusAccess</h1>
+        <p>Accessible Campus for Everyone</p>
+    </header>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+    </nav>
+
+    <section class="hero" id="home">
+        <h2>Everyone Deserves Equal Access</h2>
+        <p>
+            Explore your campus with confidence.
+            Find accessible pathways, entrances,
+            lifts and important locations.
+        </p>
+        
+    </section>
+
+    <main class="container" id="features">
+
+        <div class="cards">
+
+    <div class="card" onclick="openFeature('map')">
+        <h3>Campus Map</h3>
+        <p>Explore campus buildings and pathways.</p>
+        <button>Explore Map</button>
+    </div>
+
+    <div class="card" onclick="openFeature('routes')">
+        <h3>Accessible Routes</h3>
+        <p>Find verified step-free routes around campus.</p>
+        <button>Find Routes</button>
+    </div>
+
+    <div class="card" onclick="openFeature('lift')">
+        <h3>Lift Information</h3>
+        <p>Check lift locations and accessibility details.</p>
+        <button>View Lift</button>
+    </div>
+
+    <div class="card" onclick="openFeature('report')">
+        <h3>Report an Issue</h3>
+        <p>Report blocked pathways and accessibility problems.</p>
+        <button>Report Issue</button>
+    </div>
+
+        </div>
+
+    </main>
+
+
+
+<section id="adminPanel" class="admin-section">
+
+    <h2>Campus Administrator Dashboard</h2>
+
+    <p id="adminStatus">Admin Mode: OFF</p>
+
+    <button onclick="toggleAdmin()">
+        Login as Administrator
+    </button>
+
+    <div id="adminControls" style="display:none;">
+
+        <h3>Admin Controls</h3>
+
+        <p>Manage campus accessibility information.</p>
+
+        <button onclick="displayLocations()">
+            View Campus Locations
+        </button>
+
+        <button onclick="displayPathways()">
+            View Campus Pathways
+        </button>
+
+        <button onclick="displayIssues()">
+            View Reported Issues
+        </button>
+
+    </div>
+
+</section>
+
+
+<section class="map-section" id="campus-map">
+
+    <h2>Explore Our Campus</h2>
+
+   <p>
+    Explore campus facilities and accessibility information.
+    Only administrators can add new locations.
+</p>
+
+    <div class="map-controls">
+        <select id="locationType">
+            <option value="Entrance">Entrance</option>
+            <option value="Building">Building</option>
+            <option value="Stairs">Stairs</option>
+            <option value="Lift">Lift</option>
+            <option value="Ramp">Ramp</option>
+            <option value="Other">Other</option>
+        </select>
+        <select id="accessibilityStatus">
+            <option value="Accessible">Accessible</option>
+            <option value="Not Accessible">Not Accessible</option>
+            <option value="Partially Accessible">Partially Accessible</option>
+            <option value="Unknown">Not Verified</option>
+        </select>
+        <div class="accessibility-options">
+
+    <h3>Accessibility Information</h3>
+
+    <label>
+        <input type="checkbox" id="wheelchair">
+        Wheelchair accessible
+    </label>
+
+    <label>
+        <input type="checkbox" id="visualSupport">
+        Suitable for visually impaired people
+    </label>
+
+    <label>
+        <input type="checkbox" id="elderly">
+        Suitable for elderly people
+    </label>
+
+    <label>
+        <input type="checkbox" id="mobilitySupport">
+        Suitable for people with temporary mobility difficulties
+    </label>
+
+    <label>
+        <input type="checkbox" id="hasStairs">
+        Contains stairs
+    </label>
+
+    <label>
+        <input type="checkbox" id="hasRamp">
+        Ramp available
+    </label>
+
+</div>
+    </div>
+
+    <div id="map"></div>
+
+    <button onclick="locateUser()" class="locate-btn">
+    📍 Locate Me
+    </button>
+<button onclick="startVoice()">
+    🎤 Speak to Navigate
+</button>
+    <div class="map-legend">
+
+    <h3>Map Legend</h3>
+
+    <p><span class="legend-dot green"></span> Accessible</p>
+
+    <p><span class="legend-dot red"></span> Not Accessible</p>
+
+    <p><span class="legend-dot orange"></span> Partially Accessible</p>
+
+    <p><span class="legend-dot blue"></span> Not Verified</p>
+
+</div>
+
+    <div class="location-list">
+
+    <h3>Saved Campus Locations</h3>
+
+    <select id="filterAccessibility" onchange="displayLocations()">
+
+        <option value="All">All Locations</option>
+        <option value="Accessible">Accessible</option>
+        <option value="Not Accessible">Not Accessible</option>
+        <option value="Partially Accessible">Partially Accessible</option>
+        <option value="Unknown">Not Verified</option>
+
+    </select>
+
+    <ul id="savedLocations"></ul>
+
+</div>
+
+</section>
+
+<section class="route-section" id="route-finder">
+
+    <h2>Accessible Route Finder</h2>
+
+    <p>Find your way around campus.</p>
+
+    <div class="route-controls">
+
+        <label>Starting Point</label>
+
+        <select id="startLocation">
+            <option value="">Select Starting Point</option>
+        </select>
+
+        <label>Destination</label>
+
+        <select id="endLocation">
+            <option value="">Select Destination</option>
+        </select>
+        <button onclick="startVoice()">
+    🎤 Speak Your Destination
+</button>
+
+        <button onclick="findRoute()">
+            Find Accessible Route
+        </button>
+
+    </div>
+
+    <label>Route Preference</label>
+
+<select id="routePreference">
+
+    <option value="shortest">Shortest Route</option>
+
+    <option value="accessible">Accessible Route</option>
+
+    <option value="balanced">Balanced Route</option>
+
+</select>
+    <div id="routeResult"></div>
+
+</section>
+
+<section class="pathway-section" id="pathway-network">
+
+    <h2>Campus Pathway Network</h2>
+
+    <p>Connect different campus locations.</p>
+
+    <label>Starting Location</label>
+
+    <select id="pathStart">
+        <option value="">Select Location</option>
+    </select>
+
+    <label>Connected Location</label>
+
+    <select id="pathEnd">
+        <option value="">Select Location</option>
+    </select>
+
+    <label>Pathway Type</label>
+
+    <select id="pathType">
+        <option value="Normal">Normal Path</option>
+        <option value="Ramp">Ramp</option>
+        <option value="Lift">Lift Connection</option>
+        <option value="Stairs">Stairs</option>
+    </select>
+
+   
+    <label>Pathway Distance (metres)</label>
+
+    <input
+        type="number"
+        id="pathDistance"
+        placeholder="Enter distance in metres"
+        min="0.1"
+        step="0.1"
+    >
+
+    <label>Accessibility Status</label>
+
+    <select id="pathAccessibility">
+
+        <option value="Accessible">Accessible</option>
+
+        <option value="Not Accessible">Not Accessible</option>
+
+        <option value="Partially Accessible">Partially Accessible</option>
+
+        <option value="Unknown">Not Verified</option>
+
+    </select>
+
+    <button onclick="addPathway()">Add Connection</button>
+
+    <ul id="pathwayList"></ul>
+
+</section>
+
+<label>Pathway Distance (metres)</label>
+
+<input
+    type="number"
+    id="pathDistance"
+    placeholder="Enter distance in metres"
+    min="0.1"
+    step="0.1"
+>
+
+<label>Accessibility Status</label>
+
+<select id="pathAccessibility">
+
+    <option value="Accessible">Accessible</option>
+
+    <option value="Not Accessible">Not Accessible</option>
+
+    <option value="Partially Accessible">Partially Accessible</option>
+
+    <option value="Unknown">Not Verified</option>
+
+</select>
+
+    <section class="hero" id="about">
+        <h2>About CampusAccess</h2>
+        <p>
+            Our mission is to make educational institutions
+            more inclusive and accessible for everyone.
+        </p>
+    </section>
+<section class="hero" id="about"></section>
+
+<section id="report-section" class="report-section">
+
+    <h2>Report Accessibility Issues</h2>
+
+    <p>Help us make the campus more accessible.</p>
+
+    <label>Issue Type</label>
+
+    <select id="issueType">
+        <option value="Blocked Pathway">Blocked Pathway</option>
+        <option value="Broken Lift">Broken Lift</option>
+        <option value="Missing Ramp">Missing Ramp</option>
+        <option value="Unsafe Stairs">Unsafe Stairs</option>
+        <option value="Other">Other</option>
+    </select>
+
+    <label>Describe the Issue</label>
+
+    <textarea
+        id="issueDescription"
+        placeholder="Describe the accessibility problem..."
+    ></textarea>
+
+    <button onclick="submitIssue()">
+        Submit Report
+    </button>
+
+    <h3>Reported Issues</h3>
+
+    <ul id="issueList"></ul>
+
+</section>
+
+    <footer>
+        <p>CampusAccess | Supporting SDG 10 - Reduced Inequalities</p>
+    </footer>
+
+   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+   <script src="app.js"></script>
+
+</body>
+</html>
